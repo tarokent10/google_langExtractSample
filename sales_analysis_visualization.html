@@ -1,0 +1,297 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  text-decoration: underline;
+  text-decoration-color: #ff4444;
+  text-decoration-thickness: 3px;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+    <div class="lx-animated-wrapper lx-gif-optimized">
+      <div class="lx-attributes-panel">
+        <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">商談の進行段階</span> <span class="lx-label" style="background-color:#C8E6C9;">顧客の課題</span></div>
+        <div id="attributesContainer"></div>
+      </div>
+      <div class="lx-text-window" id="textWindow">
+        田中営業：本日はお忙しい中、お時間をいただきありがとうございます。まずは御社の現状についてお聞かせいただけますでしょうか。
+
+山田社長：はい、よろしくお願いします。うちは自動車部品の製造をやってるんですが、最近受注が増えてきて、生産管理が追いつかなくなってるんですよね。
+
+佐藤工場長：そうなんです。特に月末になると、どのラインで何を作ってるか、在庫がどれくらいあるかが分からなくなって。現場の作業員からも「もっと効率的にできないか」って声が出てるんです。
+
+田中営業：なるほど、生産管理の可視化が課題ということですね。現在はどのような方法で管理されていますか？
+
+鈴木IT担当：<span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#C8E6C9;">Excel</span>で管理してるんですけど、これがもう限界で。データの入力も手作業だし、リアルタイムで状況が分からない。それに、担当者が休むと誰も更新できなくて。
+
+山田社長：そうそう、それで困ってるんです。佐藤さんが休んだら、私がExcelをいじらないといけないんだけど、これがもう大変で。60過ぎてるのに、パソコンなんて全然分からないし。
+
+田中営業：お疲れ様です。確かに手作業での管理は大変ですね。現在の生産規模はどのくらいでしょうか？
+
+佐藤工場長：月産で約50万個の部品を作ってます。ラインは3つあって、それぞれ違う製品を製造してるんです。でも、どのラインが空いてるか、どの製品の在庫が足りないかが分からなくて。
+
+鈴木IT担当：それに、品質管理も大変で。不良品が出た時の原因追跡が全然できなくて。お客様からクレームが来ても、いつ、どのラインで作ったものかが分からない。
+
+田中営業：品質管理も課題になっているんですね。他にも困っていることはありますか？
+
+山田社長：あと、コスト管理もね。材料費がどれくらいかかってるか、人件費がどれくらいかかってるかが分からない。利益が出てるのか出てないのか、月末まで分からないんです。
+
+佐藤工場長：現場の作業員も、自分の作業が会社の利益にどう貢献してるかが分からないって言ってるんです。モチベーションにも影響してると思います。
+
+田中営業：なるほど、コスト管理と従業員のモチベーションも課題なんですね。予算感はいかがでしょうか？
+
+山田社長：うーん、正直言うと、あまり大きな投資はしたくないんです。うちは中小企業だから、資金に余裕がない。でも、このままじゃ競合に負けちゃうし。
+
+鈴木IT担当：他社のシステムも見てるんですけど、高すぎて。数百万円するシステムなんて、うちには無理です。
+
+田中営業：承知いたしました。では、弊社の生産管理システム「SmartFactory」についてご説明させていただきます。
+
+山田社長：はい、お願いします。
+
+田中営業：<span class="lx-highlight" data-idx="1" style="background-color:#D2E3FC;">SmartFactoryは、中小製造業向けに開発されたクラウド型の生産管理システムです。まず、生産計画の立案から在庫管理、品質管理まで、一貫して管理できます。</span>
+
+佐藤工場長：クラウドって、インターネットで使うやつですか？
+
+田中営業：はい、その通りです。ブラウザからアクセスできるので、パソコンが苦手な方でも簡単に操作できます。スマートフォンやタブレットからも確認可能です。
+
+山田社長：それはいいですね。私もスマホなら使えるから。
+
+田中営業：はい。では、御社の課題に合わせて具体的な機能をご説明します。まず、生産計画機能では、受注情報を入力するだけで、最適な生産計画を自動で作成します。
+
+佐藤工場長：自動で？それは便利ですね。今は手作業で計画立ててるから、時間がかかって大変なんです。
+
+田中営業：はい。そして、リアルタイム監視機能では、各ラインの稼働状況や在庫状況をリアルタイムで確認できます。スマホからでも、いつでもどこでも確認可能です。
+
+鈴木IT担当：在庫の確認もリアルタイムでできるんですか？
+
+田中営業：はい。バーコードやQRコードで在庫をスキャンするだけで、リアルタイムで在庫状況が更新されます。月末の在庫確認作業も大幅に効率化できます。
+
+山田社長：それは助かりますね。月末の在庫確認は本当に大変で。
+
+田中営業：品質管理機能では、製品ごとに製造履歴を記録します。不良品が出た場合も、いつ、どのラインで、どの作業員が製造したかがすぐに分かります。
+
+佐藤工場長：それは重要ですね。お客様からのクレーム対応も迅速にできそうです。
+
+田中営業：はい。そして、コスト管理機能では、材料費、人件費、製造コストを自動で計算します。製品ごとの利益もリアルタイムで確認できます。
+
+山田社長：利益もリアルタイムで分かるんですか？
+
+田中営業：はい。作業員の方も、自分の作業が会社の利益にどう貢献しているかが分かるので、モチベーション向上にもつながります。
+
+佐藤工場長：それはいいですね。現場の作業員も喜びそうです。
+
+田中営業：導入費用は月額15万円からです。初期費用は50万円で、3年間の契約となります。
+
+山田社長：月額15万円ですか。思ったより安いですね。でも、本当に効果は出るんでしょうか？
+
+田中営業：はい。導入事例をご紹介させていただきます。同じ自動車部品メーカーのA社様では、導入後3ヶ月で生産効率が20%向上し、在庫管理の工数が70%削減されました。
+
+佐藤工場長：20%の効率向上ですか。それはすごいですね。
+
+田中営業：はい。また、品質不良の発生率も30%削減され、お客様からのクレームも大幅に減少しました。
+
+鈴木IT担当：品質管理も改善されるんですね。導入期間はどのくらいですか？
+
+田中営業：約1ヶ月で導入完了します。データ移行やユーザー研修も含めて、1ヶ月後には本格運用開始が可能です。
+
+山田社長：1ヶ月でできるんですね。でも、うちの従業員が使いこなせるか心配です。
+
+田中営業：ご安心ください。導入後3ヶ月間は無料でサポートいたします。また、操作マニュアルも分かりやすく作成いたします。
+
+佐藤工場長：サポートがあるなら安心ですね。でも、他社のシステムと比較したいんです。
+
+田中営業：もちろんです。他社様のシステムと比較した資料もご用意しております。機能面、コスト面、サポート面で、弊社のシステムが優れている点をご説明できます。
+
+山田社長：そうですね。比較検討したいと思います。他社のシステムも見てみます。
+
+田中営業：承知いたしました。では、他社様のシステムと比較していただいた上で、ご検討いただければと思います。何かご質問はございますか？
+
+鈴木IT担当：セキュリティは大丈夫ですか？クラウドだと、データが外部に漏れるんじゃないかと心配で。
+
+田中営業：ご安心ください。弊社のクラウドは、金融機関レベルのセキュリティ対策を施しています。データの暗号化、アクセス制御、バックアップ体制も万全です。
+
+山田社長：そうですね。セキュリティは重要ですからね。
+
+田中営業：はい。他にもご質問やご要望がございましたら、いつでもお聞かせください。
+
+佐藤工場長：ありがとうございます。現場の作業員にも話を聞いて、意見をまとめてみます。
+
+田中営業：ありがとうございます。では、来週の火曜日に、他社様のシステムとの比較資料をお持ちして、再度お伺いしてもよろしいでしょうか？
+
+山田社長：はい、お願いします。その時に、うちの従業員の意見も聞いてみます。
+
+田中営業：承知いたしました。本日は長時間お付き合いいただき、ありがとうございました。
+      </div>
+      <div class="lx-controls">
+        <div class="lx-button-row">
+          <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+          <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+          <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+        </div>
+        <div class="lx-progress-container">
+          <input type="range" id="progressSlider" class="lx-progress-slider"
+                 min="0" max="1" value="0"
+                 onchange="jumpToExtraction(this.value)">
+        </div>
+        <div class="lx-status-text">
+          Entity <span id="entityInfo">1/2</span> |
+          Pos <span id="posInfo">[290-295]</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        const extractions = [{"index": 0, "class": "\u9867\u5ba2\u306e\u8ab2\u984c", "text": "Excel\u3067\u7ba1\u7406\u3057\u3066\u308b\u3093\u3067\u3059\u3051\u3069\u3001\u3053\u308c\u304c\u3082\u3046\u9650\u754c\u3067", "color": "#C8E6C9", "startPos": 290, "endPos": 295, "beforeText": "\u5834\u9577\uff1a\u305d\u3046\u306a\u3093\u3067\u3059\u3002\u7279\u306b\u6708\u672b\u306b\u306a\u308b\u3068\u3001\u3069\u306e\u30e9\u30a4\u30f3\u3067\u4f55\u3092\u4f5c\u3063\u3066\u308b\u304b\u3001\u5728\u5eab\u304c\u3069\u308c\u304f\u3089\u3044\u3042\u308b\u304b\u304c\u5206\u304b\u3089\u306a\u304f\u306a\u3063\u3066\u3002\u73fe\u5834\u306e\u4f5c\u696d\u54e1\u304b\u3089\u3082\u300c\u3082\u3063\u3068\u52b9\u7387\u7684\u306b\u3067\u304d\u306a\u3044\u304b\u300d\u3063\u3066\u58f0\u304c\u51fa\u3066\u308b\u3093\u3067\u3059\u3002\n\n\u7530\u4e2d\u55b6\u696d\uff1a\u306a\u308b\u307b\u3069\u3001\u751f\u7523\u7ba1\u7406\u306e\u53ef\u8996\u5316\u304c\u8ab2\u984c\u3068\u3044\u3046\u3053\u3068\u3067\u3059\u306d\u3002\u73fe\u5728\u306f\u3069\u306e\u3088\u3046\u306a\u65b9\u6cd5\u3067\u7ba1\u7406\u3055\u308c\u3066\u3044\u307e\u3059\u304b\uff1f\n\n\u9234\u6728IT\u62c5\u5f53\uff1a", "extractionText": "Excel", "afterText": "\u3067\u7ba1\u7406\u3057\u3066\u308b\u3093\u3067\u3059\u3051\u3069\u3001\u3053\u308c\u304c\u3082\u3046\u9650\u754c\u3067\u3002\u30c7\u30fc\u30bf\u306e\u5165\u529b\u3082\u624b\u4f5c\u696d\u3060\u3057\u3001\u30ea\u30a2\u30eb\u30bf\u30a4\u30e0\u3067\u72b6\u6cc1\u304c\u5206\u304b\u3089\u306a\u3044\u3002\u305d\u308c\u306b\u3001\u62c5\u5f53\u8005\u304c\u4f11\u3080\u3068\u8ab0\u3082\u66f4\u65b0\u3067\u304d\u306a\u304f\u3066\u3002\n\n\u5c71\u7530\u793e\u9577\uff1a\u305d\u3046\u305d\u3046\u3001\u305d\u308c\u3067\u56f0\u3063\u3066\u308b\u3093\u3067\u3059\u3002\u4f50\u85e4\u3055\u3093\u304c\u4f11\u3093\u3060\u3089\u3001\u79c1\u304cExcel\u3092\u3044\u3058\u3089\u306a\u3044\u3068\u3044\u3051\u306a\u3044\u3093\u3060\u3051\u3069\u3001\u3053\u308c\u304c\u3082\u3046\u5927\u5909\u3067\u300260\u904e\u304e\u3066\u308b\u306e\u306b\u3001\u30d1\u30bd\u30b3\u30f3\u306a", "attributesHtml": "<div><strong>class:</strong> \u9867\u5ba2\u306e\u8ab2\u984c</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">category</span>: <span class=\"lx-attr-value\">IT\u30b7\u30b9\u30c6\u30e0</span>, <span class=\"lx-attr-key\">urgency</span>: <span class=\"lx-attr-value\">\u9ad8</span>, <span class=\"lx-attr-key\">impact</span>: <span class=\"lx-attr-value\">\u30b7\u30b9\u30c6\u30e0\u9650\u754c</span>}</div>"}, {"index": 1, "class": "\u5546\u8ac7\u306e\u9032\u884c\u6bb5\u968e", "text": "SmartFactory\u306f\u3001\u4e2d\u5c0f\u88fd\u9020\u696d\u5411\u3051\u306b\u958b\u767a\u3055\u308c\u305f\u30af\u30e9\u30a6\u30c9\u578b\u306e\u751f\u7523\u7ba1\u7406\u30b7\u30b9\u30c6\u30e0\u3067\u3059\u3002\u307e\u305a\u3001\u751f\u7523\u8a08\u753b\u306e\u7acb\u6848\u304b\u3089\u5728\u5eab\u7ba1\u7406\u3001\u54c1\u8cea\u7ba1\u7406\u307e\u3067\u3001\u4e00\u8cab\u3057\u3066\u7ba1\u7406\u3067\u304d\u307e\u3059\u3002", "color": "#D2E3FC", "startPos": 1137, "endPos": 1216, "beforeText": "\u3083\u7af6\u5408\u306b\u8ca0\u3051\u3061\u3083\u3046\u3057\u3002\n\n\u9234\u6728IT\u62c5\u5f53\uff1a\u4ed6\u793e\u306e\u30b7\u30b9\u30c6\u30e0\u3082\u898b\u3066\u308b\u3093\u3067\u3059\u3051\u3069\u3001\u9ad8\u3059\u304e\u3066\u3002\u6570\u767e\u4e07\u5186\u3059\u308b\u30b7\u30b9\u30c6\u30e0\u306a\u3093\u3066\u3001\u3046\u3061\u306b\u306f\u7121\u7406\u3067\u3059\u3002\n\n\u7530\u4e2d\u55b6\u696d\uff1a\u627f\u77e5\u3044\u305f\u3057\u307e\u3057\u305f\u3002\u3067\u306f\u3001\u5f0a\u793e\u306e\u751f\u7523\u7ba1\u7406\u30b7\u30b9\u30c6\u30e0\u300cSmartFactory\u300d\u306b\u3064\u3044\u3066\u3054\u8aac\u660e\u3055\u305b\u3066\u3044\u305f\u3060\u304d\u307e\u3059\u3002\n\n\u5c71\u7530\u793e\u9577\uff1a\u306f\u3044\u3001\u304a\u9858\u3044\u3057\u307e\u3059\u3002\n\n\u7530\u4e2d\u55b6\u696d\uff1a", "extractionText": "SmartFactory\u306f\u3001\u4e2d\u5c0f\u88fd\u9020\u696d\u5411\u3051\u306b\u958b\u767a\u3055\u308c\u305f\u30af\u30e9\u30a6\u30c9\u578b\u306e\u751f\u7523\u7ba1\u7406\u30b7\u30b9\u30c6\u30e0\u3067\u3059\u3002\u307e\u305a\u3001\u751f\u7523\u8a08\u753b\u306e\u7acb\u6848\u304b\u3089\u5728\u5eab\u7ba1\u7406\u3001\u54c1\u8cea\u7ba1\u7406\u307e\u3067\u3001\u4e00\u8cab\u3057\u3066\u7ba1\u7406\u3067\u304d\u307e\u3059\u3002", "afterText": "\n\n\u4f50\u85e4\u5de5\u5834\u9577\uff1a\u30af\u30e9\u30a6\u30c9\u3063\u3066\u3001\u30a4\u30f3\u30bf\u30fc\u30cd\u30c3\u30c8\u3067\u4f7f\u3046\u3084\u3064\u3067\u3059\u304b\uff1f\n\n\u7530\u4e2d\u55b6\u696d\uff1a\u306f\u3044\u3001\u305d\u306e\u901a\u308a\u3067\u3059\u3002\u30d6\u30e9\u30a6\u30b6\u304b\u3089\u30a2\u30af\u30bb\u30b9\u3067\u304d\u308b\u306e\u3067\u3001\u30d1\u30bd\u30b3\u30f3\u304c\u82e6\u624b\u306a\u65b9\u3067\u3082\u7c21\u5358\u306b\u64cd\u4f5c\u3067\u304d\u307e\u3059\u3002\u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u3084\u30bf\u30d6\u30ec\u30c3\u30c8\u304b\u3089\u3082\u78ba\u8a8d\u53ef\u80fd\u3067\u3059\u3002\n\n\u5c71\u7530\u793e\u9577\uff1a\u305d\u308c\u306f\u3044\u3044\u3067\u3059\u306d\u3002\u79c1\u3082\u30b9\u30de\u30db\u306a\u3089\u4f7f\u3048\u308b\u304b\u3089\u3002\n\n\u7530\u4e2d\u55b6\u696d\uff1a\u306f\u3044\u3002\u3067\u306f\u3001", "attributesHtml": "<div><strong>class:</strong> \u5546\u8ac7\u306e\u9032\u884c\u6bb5\u968e</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">stage</span>: <span class=\"lx-attr-value\">\u63d0\u6848</span>, <span class=\"lx-attr-key\">type</span>: <span class=\"lx-attr-value\">\u88fd\u54c1\u6982\u8981\u8aac\u660e</span>}</div>"}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+          document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+          document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+          document.getElementById('progressSlider').value = currentIndex;
+
+          const playBtn = document.querySelector('.lx-control-btn');
+          if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+          const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+          if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+          const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+          if (currentSpan) {
+            currentSpan.classList.add('lx-current-highlight');
+            currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    </script>
